@@ -1,0 +1,4 @@
+cloud_provider,Total_Cost,Average_Cost,Average_CPU_Usage,Average_Memory_Usage,Average_Utilization
+AWS,19.8674,0.0615,54.9867,56.6361,55.8114
+Azure,18.264,0.056,52.5553,53.1035,52.8299
+GCP,20.0072,0.057,53.5823,53.8333,53.7077
