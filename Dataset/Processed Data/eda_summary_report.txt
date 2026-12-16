@@ -1,0 +1,35 @@
+FINOPSFLOW - EXPLORATORY DATA ANALYSIS REPORT
+==================================================
+
+Total Records: 1000
+Total Columns: 16
+Total Cloud Cost: 58.1386
+
+COST BY CLOUD PROVIDER
+------------------------------
+cloud_provider
+AWS      19.8674
+Azure    18.2640
+GCP      20.0072
+
+RESOURCE UTILIZATION BY PROVIDER
+------------------------------
+                  CPU  Memory  Utilization
+cloud_provider                            
+AWS             54.99   56.64        55.81
+Azure           52.56   53.10        52.83
+GCP             53.58   53.83        53.71
+
+TOP 10 HIGHEST COST RECORDS
+------------------------------
+          timestamp  cpu_usage  memory_usage  net_io  disk_io cloud_provider     region       vm_type  vCPU  RAM_GB  price_per_hour    target  latency_ms  throughput   cost  utilization
+2024-01-01 00:50:00      16.71         98.82  397.51   278.84            GCP    us-east n1-standard-1     1    3.75          0.0475  scale_up      252.54     1201.86 0.1366        57.77
+2024-01-01 01:00:00      39.78         15.72  189.94   392.66            AWS asia-south n1-standard-1     1    3.75          0.0475 no_action      280.38      622.81 0.1366        27.75
+2024-01-01 01:55:00      31.39         75.54  215.50   669.08          Azure    us-east n1-standard-1     1    3.75          0.0475 no_action      252.40     1178.82 0.1366        53.47
+2024-01-01 02:05:00      70.98         11.49  280.44   303.85            GCP    us-west n1-standard-1     1    3.75          0.0475 no_action      248.14      848.38 0.1366        41.23
+2024-01-01 02:40:00      74.10         31.35  196.43   771.84            AWS    us-west n1-standard-1     1    3.75          0.0475 no_action      256.91     1075.14 0.1366        52.72
+2024-01-01 03:00:00      94.64         95.85  461.69   433.14            AWS    us-west n1-standard-1     1    3.75          0.0475  scale_up      209.49     1901.26 0.1366        95.25
+2024-01-01 03:10:00      25.25         60.11  471.27   726.43          Azure asia-south n1-standard-1     1    3.75          0.0475 no_action      248.48      861.29 0.1366        42.68
+2024-01-01 03:15:00      65.35         99.10  113.04   566.50            AWS asia-south n1-standard-1     1    3.75          0.0475  scale_up      221.35     1672.54 0.1366        82.22
+2024-01-01 03:20:00      72.73         73.22  211.77   364.23            GCP asia-south n1-standard-1     1    3.75          0.0475 no_action      232.18     1485.19 0.1366        72.97
+2024-01-01 03:50:00      58.66         67.37  376.74   978.27            AWS asia-south n1-standard-1     1    3.75          0.0475 no_action      216.73     1269.62 0.1366        63.02

@@ -63,3 +63,87 @@ cloud\_dataset\_validated.csv
 1. The dataset was checked for missing values, duplicate records, numerical inconsistencies, categorical consistency, and text formatting issues.
 2. Potential outliers were identified for further investigation rather than automatically removed.
 
+
+
+============================================================================================
+
+
+
+Exploratory Data Analysis (EDA)
+
+\------------------------------------------
+
+Analysis Performed
+
+\--------------------------
+
+1.Cloud cost comparison by provider.
+
+2.Average cost analysis.
+
+3.Regional cost analysis.
+
+4.CPU and memory utilization analysis.
+
+5.Identification of top 10 highest-cost records.
+
+6.CPU and cost correlation analysis.
+
+7.Memory and cost correlation analysis.
+
+8.Cloud provider cost ranking.
+
+
+
+Visualizations Created
+
+\-----------------------------
+
+1.Total Cloud Cost by Provider.
+
+2.Average CPU Usage by Provider.
+
+3.Average Memory Usage by Provider.
+
+4.Resource Utilization by Provider.
+
+5.Cloud Cost Distribution.
+
+6.Cloud Cost vs CPU Usage.
+
+
+
+Output Files
+
+\----------------
+
+1.cloud\_provider\_cost\_chart.png
+
+2.average\_cpu\_usage\_chart.png
+
+3.average\_memory\_usage\_chart.png
+
+4.resource\_utilization\_chart.png
+
+5.cloud\_cost\_distribution.png
+
+6.cloud\_cost\_vs\_cpu.png
+
+7.eda\_summary\_report.txt
+
+8.cloud\_provider\_eda\_summary.csv
+
+
+
+Tools Used
+
+\--------------
+
+Python
+
+Pandas
+
+Matplotlib
+
+VS Code
+
