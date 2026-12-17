@@ -147,3 +147,77 @@ Matplotlib
 
 VS Code
 
+=====================================================================
+
+
+
+Cloud Resource Efficiency Analysis
+
+\--------------------------------------------
+
+Analysis Performed
+
+\-------------------------
+
+1.Cost per vCPU calculation.
+
+2.Cost per GB RAM calculation.
+
+3.Cloud provider efficiency comparison.
+
+4.Underutilized resource identification.
+
+5.Underutilized resource cost analysis.
+
+6.High-cost and low-utilization resource identification.
+
+7.Cloud provider efficiency ranking.
+
+
+
+Visualizations Created
+
+\-----------------------------
+
+1.Cost per vCPU comparison.
+
+2.Cost per GB RAM comparison.
+
+3.Underutilized resources by provider.
+
+4.CPU and memory usage comparison.
+
+
+
+Output Files
+
+\----------------
+
+1.cost\_per\_vcpu\_chart.png
+
+2.cost\_per\_gb\_ram\_chart.png
+
+3.underutilized\_resources\_chart.png
+
+4.cloud\_resource\_efficiency\_chart.png
+
+5.cloud\_efficiency\_summary.csv
+
+6.underutilized\_resources.csv
+
+7.cloud\_efficiency\_report.txt
+
+
+
+Tools Used
+
+\--------------
+
+Python
+
+Pandas
+
+Matplotlib
+
+VS Code
+

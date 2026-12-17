@@ -1,0 +1,4 @@
+cloud_provider,Average_Cost,Average_CPU,Average_Memory,Average_vCPU,Average_RAM,Cost_per_vCPU,Cost_per_GB_RAM
+AWS,0.0615,54.9867,56.6361,1.0,2.0132,0.0615,0.0246
+Azure,0.056,52.5553,53.1035,1.0,1.8857,0.056,0.0238
+GCP,0.057,53.5823,53.8333,1.0,1.9088,0.057,0.0239

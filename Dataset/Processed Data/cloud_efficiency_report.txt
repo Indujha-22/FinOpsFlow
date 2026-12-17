@@ -1,0 +1,24 @@
+FINOPSFLOW - CLOUD RESOURCE EFFICIENCY REPORT
+=======================================================
+
+Total Dataset Records: 1000
+
+CLOUD PROVIDER EFFICIENCY COMPARISON
+----------------------------------------
+                Average_Cost  Average_CPU  Average_Memory  Average_vCPU  Average_RAM  Cost_per_vCPU  Cost_per_GB_RAM
+cloud_provider                                                                                                      
+AWS                   0.0615      54.9867         56.6361           1.0       2.0132         0.0615           0.0246
+Azure                 0.0560      52.5553         53.1035           1.0       1.8857         0.0560           0.0238
+GCP                   0.0570      53.5823         53.8333           1.0       1.9088         0.0570           0.0239
+
+UNDERUTILIZED RESOURCE ANALYSIS
+----------------------------------------
+Total Underutilized Records: 49
+Associated Cost: 2.0578
+
+COST PER vCPU RANKING
+----------------------------------------
+cloud_provider
+Azure    0.0560
+GCP      0.0570
+AWS      0.0615
