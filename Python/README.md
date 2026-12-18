@@ -221,3 +221,85 @@ Matplotlib
 
 VS Code
 
+
+
+=============================================
+
+Cloud Cost Anomaly Detection
+
+\----------------------------------------
+
+Objective
+
+\--------------
+
+To identify unusual cloud cost records using statistical anomaly detection techniques.
+
+
+
+Analysis Performed
+
+\--------------------------
+
+1\. Loaded and inspected the validated cloud dataset.
+
+2\. Calculated average cost and standard deviation.
+
+3\. Applied Z-score anomaly detection using a threshold of 3.
+
+4\. Applied IQR (Interquartile Range) to identify cost outliers.
+
+5\. Compared anomalies across AWS, Azure and GCP.
+
+6\. Identified high-cost unusual records.
+
+7\. Created an anomaly comparison chart.
+
+8\. Exported detected anomaly records to CSV.
+
+9\. Generated a cloud cost anomaly detection report.
+
+
+
+Techniques and Libraries
+
+\---------------------------------
+
+Python
+
+Pandas
+
+Matplotlib
+
+Z-score
+
+Interquartile Range (IQR)
+
+
+
+Output Files
+
+\----------------
+
+`cloud\_cost\_anomaly\_comparison.png`
+
+`cloud\_cost\_anomalies.csv`
+
+`cloud\_cost\_anomaly\_report.txt`
+
+
+
+Key Observation
+
+\----------------------
+
+The Z-score method detected zero anomalies using the threshold of 3. The IQR method was also used to identify potential cost outliers. Results are based on the available sample dataset and do not establish actual billing errors.
+
+
+
+Dataset Limitation
+
+\------------------------
+
+The analysis uses a 1,000-record sample dataset covering four days. The findings should not be treated as conclusions about actual cloud billing behaviour.
+
