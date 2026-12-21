@@ -303,3 +303,49 @@ Dataset Limitation
 
 The analysis uses a 1,000-record sample dataset covering four days. The findings should not be treated as conclusions about actual cloud billing behaviour.
 
+===============================================================
+
+Cloud Cost Optimization Analysis
+--------------------------------------------
+Objective
+-------------
+To identify underutilized cloud resources and potential cost optimization opportunities across AWS, Azure and GCP.
+
+Analysis Performed
+---------------------------
+1. Loaded and inspected the validated cloud dataset.
+2. Identified underutilized resources using CPU and memory usage below 30%.
+3. Calculated the cost associated with underutilized resources.
+4. Estimated the percentage of total cost associated with underutilized resources.
+5. Compared optimization opportunities across cloud providers.
+6. Identified expensive and underutilized resources using the 75th percentile cost threshold.
+7. Created charts for underutilized cost and resource count.
+8. Exported optimization results into CSV files.
+9. Generated a cloud cost optimization report.
+
+Tools and Libraries
+-------------------------
+Python
+Pandas
+Matplotlib
+
+Output Files
+-----------------
+underutilized_cost_by_provider.png
+underutilized_resource_count.png
+cloud_optimization_summary.csv
+underutilized_cloud_resources.csv
+expensive_underutilized_resources.csv
+cloud_cost_optimization_report.txt
+
+Key Observation
+----------------------
+The analysis identifies resources with low CPU and memory utilization and calculates the cost associated with them. These resources may be candidates for further optimization investigation.
+
+Methodology Note
+--------------------------
+The CPU and memory threshold of 30% and the 75th percentile cost threshold are project-defined screening rules. The calculated underutilized cost represents potentially optimizable spend, not guaranteed savings.
+
+Dataset Limitation
+-------------------------
+The analysis is based on a 1,000-record sample dataset covering four days. Findings should not be interpreted as actual cloud billing savings.

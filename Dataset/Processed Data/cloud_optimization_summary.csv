@@ -1,0 +1,4 @@
+cloud_provider,Total_Records,Total_Cost,Underutilized_Count,Underutilized_Cost,Underutilized_Cost_Percentage
+AWS,323,19.8674,11,0.552,2.78
+Azure,326,18.264,21,0.9673999999999999,5.3
+GCP,351,20.0072,17,0.5384,2.69

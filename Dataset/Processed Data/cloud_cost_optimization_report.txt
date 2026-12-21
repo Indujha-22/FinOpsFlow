@@ -1,0 +1,23 @@
+CLOUD COST OPTIMIZATION REPORT
+=============================================
+
+Total Records Analysed: 1000
+Total Cloud Cost: 58.1386
+
+UNDERUTILIZED RESOURCE ANALYSIS
+-----------------------------------
+Underutilized Resources: 49
+Underutilized Cost: 2.0578
+Potential Optimization Percentage: 3.54%
+
+EXPENSIVE UNDERUTILIZED RESOURCES
+-----------------------------------
+Count: 10
+
+PROVIDER-WISE OPTIMIZATION ANALYSIS
+-----------------------------------
+                Total_Records  Total_Cost  Underutilized_Count  Underutilized_Cost  Underutilized_Cost_Percentage
+cloud_provider                                                                                                   
+AWS                       323     19.8674                   11              0.5520                           2.78
+Azure                     326     18.2640                   21              0.9674                           5.30
+GCP                       351     20.0072                   17              0.5384                           2.69
