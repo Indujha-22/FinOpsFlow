@@ -1,0 +1,24 @@
+CLOUD PERFORMANCE ANALYSIS REPORT
+=============================================
+
+PERFORMANCE COMPARISON BY PROVIDER
+                Average_CPU  Average_Memory  Average_Latency  Average_Throughput
+cloud_provider                                                                  
+AWS                   54.99           56.64           243.85             1117.65
+Azure                 52.56           53.10           247.72             1063.06
+GCP                   53.58           53.83           246.26             1072.68
+
+CLOUD PROVIDER PERFORMANCE RANKING
+                Average_Latency  Average_Throughput  Latency_Rank  Throughput_Rank
+cloud_provider                                                                    
+AWS                      243.85             1117.65           1.0              1.0
+Azure                    247.72             1063.06           3.0              3.0
+GCP                      246.26             1072.68           2.0              2.0
+
+COST VS PERFORMANCE CORRELATION
+               cost  cpu_usage  memory_usage  latency_ms  throughput
+cost          1.000     -0.023        -0.022       0.022      -0.029
+cpu_usage    -0.023      1.000        -0.044      -0.594       0.690
+memory_usage -0.022     -0.044         1.000      -0.620       0.680
+latency_ms    0.022     -0.594        -0.620       1.000      -0.868
+throughput   -0.029      0.690         0.680      -0.868       1.000

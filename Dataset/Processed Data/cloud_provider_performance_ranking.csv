@@ -1,0 +1,4 @@
+cloud_provider,Average_Latency,Average_Throughput,Latency_Rank,Throughput_Rank
+AWS,243.85,1117.65,1.0,1.0
+Azure,247.72,1063.06,3.0,3.0
+GCP,246.26,1072.68,2.0,2.0

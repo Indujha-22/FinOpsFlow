@@ -349,3 +349,48 @@ The CPU and memory threshold of 30% and the 75th percentile cost threshold are p
 Dataset Limitation
 -------------------------
 The analysis is based on a 1,000-record sample dataset covering four days. Findings should not be interpreted as actual cloud billing savings.
+
+===========================================================================================
+
+Cloud Performance Analysis
+-------------------------------------
+
+Objective
+-----------
+To compare cloud provider performance based on latency, throughput, CPU and memory usage.
+
+Analysis Performed
+---------------------------
+1. Compared average CPU and memory usage.
+2. Calculated average latency by cloud provider.
+3. Calculated average throughput by cloud provider.
+4. Analysed cost and performance correlations.
+5. Ranked cloud providers based on latency and throughput.
+6. Created latency and throughput comparison charts.
+7. Created cost vs latency and cost vs throughput scatter plots.
+8. Exported performance summary and ranking CSV files.
+9. Generated a performance analysis report.
+
+Tools and Libraries
+--------------------------
+Python
+Pandas
+Matplotlib
+
+Output Files
+-----------------
+average_latency_by_provider.png
+average_throughput_by_provider.png
+cloud_cost_vs_latency.png
+cloud_cost_vs_throughput.png
+cloud_performance_summary.csv
+cloud_provider_performance_ranking.csv
+cloud_performance_report.txt
+
+Key Observation
+----------------------
+AWS achieved the lowest average latency and highest average throughput among the three providers in this sample dataset.
+
+Dataset Limitation
+------------------------
+The analysis uses a 1,000-record sample dataset covering four days. Results should not be treated as universal cloud provider benchmarks.

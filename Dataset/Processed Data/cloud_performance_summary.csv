@@ -1,0 +1,4 @@
+cloud_provider,Average_CPU,Average_Memory,Average_Latency,Average_Throughput
+AWS,54.99,56.64,243.85,1117.65
+Azure,52.56,53.1,247.72,1063.06
+GCP,53.58,53.83,246.26,1072.68
