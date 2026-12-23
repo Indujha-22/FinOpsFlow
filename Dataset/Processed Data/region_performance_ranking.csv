@@ -1,0 +1,4 @@
+region,Average_Latency,Average_Throughput,Latency_Rank,Throughput_Rank
+asia-south,244.41,1097.81,1.0,1.0
+us-east,245.22,1095.09,2.0,2.0
+us-west,248.34,1058.39,3.0,3.0

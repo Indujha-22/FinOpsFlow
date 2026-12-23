@@ -1,0 +1,4 @@
+region,Total_Records,Total_Cost,Average_Cost,Minimum_Cost,Maximum_Cost,Average_CPU_Usage,Average_Memory_Usage,Average_Utilization,Average_Latency,Average_Throughput,Cost_Rank
+asia-south,347,20.8888,0.0602,0.0174,0.1366,54.73,54.98,54.86,244.41,1097.81,1.0
+us-east,327,19.1116,0.0584,0.0174,0.1366,53.53,55.71,54.62,245.22,1095.09,2.0
+us-west,326,18.1382,0.0556,0.0174,0.1366,52.77,52.78,52.77,248.34,1058.39,3.0

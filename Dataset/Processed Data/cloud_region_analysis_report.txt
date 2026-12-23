@@ -1,0 +1,45 @@
+FINOPSFLOW - CLOUD REGION ANALYSIS REPORT
+==================================================
+
+Total Records Analysed: 1000
+Total Regions Analysed: 3
+
+REGION-WISE COST ANALYSIS
+----------------------------------------
+            Total_Records  Total_Cost  Average_Cost  Minimum_Cost  Maximum_Cost
+region                                                                         
+asia-south            347     20.8888        0.0602        0.0174        0.1366
+us-east               327     19.1116        0.0584        0.0174        0.1366
+us-west               326     18.1382        0.0556        0.0174        0.1366
+
+REGION-WISE RESOURCE UTILIZATION
+----------------------------------------
+            Average_CPU_Usage  Average_Memory_Usage  Average_Utilization
+region                                                                  
+asia-south              54.73                 54.98                54.86
+us-east                 53.53                 55.71                54.62
+us-west                 52.77                 52.78                52.77
+
+REGION-WISE PERFORMANCE
+----------------------------------------
+            Average_Latency  Average_Throughput
+region                                         
+asia-south           244.41             1097.81
+us-east              245.22             1095.09
+us-west              248.34             1058.39
+
+REGION PERFORMANCE RANKING
+----------------------------------------
+            Average_Latency  Average_Throughput  Latency_Rank  Throughput_Rank
+region                                                                        
+asia-south           244.41             1097.81           1.0              1.0
+us-east              245.22             1095.09           2.0              2.0
+us-west              248.34             1058.39           3.0              3.0
+
+TOP 3 MOST EXPENSIVE REGIONS
+----------------------------------------
+            Total_Records  Total_Cost  Average_Cost  Minimum_Cost  Maximum_Cost
+region                                                                         
+asia-south            347     20.8888        0.0602        0.0174        0.1366
+us-east               327     19.1116        0.0584        0.0174        0.1366
+us-west               326     18.1382        0.0556        0.0174        0.1366

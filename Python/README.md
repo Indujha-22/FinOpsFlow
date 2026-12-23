@@ -394,3 +394,55 @@ AWS achieved the lowest average latency and highest average throughput among the
 Dataset Limitation
 ------------------------
 The analysis uses a 1,000-record sample dataset covering four days. Results should not be treated as universal cloud provider benchmarks.
+
+========================================================================================================================
+
+Cloud Region Analysis
+------------------------------
+Objective
+------------
+Analysed cloud costs, resource utilization and performance across different cloud regions using Python.
+
+Analysis Performed
+---------------------------
+Region-wise record distribution.
+Total, average, minimum and maximum cloud cost.
+Average CPU, memory and resource utilization.
+Average latency and throughput.
+Region cost ranking.
+Top 3 most expensive regions.
+Latency and throughput performance ranking.
+
+Visualizations Created
+------------------------------
+Region-wise total cost.
+Region-wise average cost.
+Region-wise CPU usage.
+Region-wise memory usage.
+Region-wise latency.
+Region-wise throughput.
+
+Output Files
+-----------------
+region_wise_total_cost.png
+region_wise_average_cost.png
+region_wise_cpu_usage.png
+region_wise_memory_usage.png
+region_wise_latency.png
+region_wise_throughput.png
+cloud_region_analysis_summary.csv
+top_expensive_cloud_regions.csv
+region_performance_ranking.csv
+cloud_region_analysis_report.txt
+
+Key Findings
+-----------------
+Asia South recorded the highest total cost (20.8888).
+Asia South recorded the lowest average latency (244.41 ms).
+Asia South recorded the highest average throughput (1097.81).
+US West recorded the lowest total cost (18.1382).
+
+Tools Used
+---------------
+Python, Pandas, Matplotlib and VS Code.
+
