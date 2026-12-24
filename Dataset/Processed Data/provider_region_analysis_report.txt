@@ -1,0 +1,86 @@
+FINOPSFLOW - PROVIDER REGION ANALYSIS REPORT
+=======================================================
+
+Total Records Analysed: 1000
+Cloud Providers: 3
+Cloud Regions: 3
+
+PROVIDER-REGION COST ANALYSIS
+---------------------------------------------
+                           Total_Records  Total_Cost  Average_Cost  Minimum_Cost  Maximum_Cost
+cloud_provider region                                                                         
+AWS            asia-south            107      6.8880        0.0644        0.0174        0.1366
+               us-east               104      6.1230        0.0589        0.0174        0.1366
+               us-west               112      6.8564        0.0612        0.0174        0.1366
+Azure          asia-south            112      6.5000        0.0580        0.0174        0.1366
+               us-east               105      6.2626        0.0596        0.0174        0.1366
+               us-west               109      5.5014        0.0505        0.0174        0.1366
+GCP            asia-south            128      7.5008        0.0586        0.0174        0.1366
+               us-east               118      6.7260        0.0570        0.0174        0.1366
+               us-west               105      5.7804        0.0551        0.0174        0.1366
+
+RESOURCE UTILIZATION ANALYSIS
+---------------------------------------------
+                           Average_CPU_Usage  Average_Memory_Usage  Average_Utilization
+cloud_provider region                                                                  
+AWS            asia-south              57.54                 57.90                57.72
+               us-east                 54.68                 58.51                56.59
+               us-west                 52.83                 53.69                53.26
+Azure          asia-south              53.91                 54.11                54.01
+               us-east                 49.96                 56.81                53.39
+               us-west                 53.66                 48.51                51.08
+GCP            asia-south              53.11                 53.31                53.21
+               us-east                 55.69                 52.27                53.98
+               us-west                 51.79                 56.23                54.01
+
+PERFORMANCE ANALYSIS
+---------------------------------------------
+                           Average_Latency  Average_Throughput
+cloud_provider region                                         
+AWS            asia-south           240.49             1156.97
+               us-east              242.98             1131.71
+               us-west              247.86             1067.02
+Azure          asia-south           245.92             1078.77
+               us-east              246.22             1080.41
+               us-west              251.03             1030.22
+GCP            asia-south           246.36             1065.02
+               us-east              246.30             1075.89
+               us-west              246.07             1078.41
+
+COST RANKING
+---------------------------------------------
+                           Total_Cost  Average_Cost  Cost_Rank
+cloud_provider region                                         
+GCP            asia-south      7.5008        0.0586        1.0
+AWS            asia-south      6.8880        0.0644        2.0
+               us-west         6.8564        0.0612        3.0
+GCP            us-east         6.7260        0.0570        4.0
+Azure          asia-south      6.5000        0.0580        5.0
+               us-east         6.2626        0.0596        6.0
+AWS            us-east         6.1230        0.0589        7.0
+GCP            us-west         5.7804        0.0551        8.0
+Azure          us-west         5.5014        0.0505        9.0
+
+PERFORMANCE RANKING
+---------------------------------------------
+                           Average_Latency  Average_Throughput  Latency_Rank  Throughput_Rank
+cloud_provider region                                                                        
+AWS            asia-south           240.49             1156.97           1.0              1.0
+               us-east              242.98             1131.71           2.0              2.0
+Azure          asia-south           245.92             1078.77           3.0              4.0
+GCP            us-west              246.07             1078.41           4.0              5.0
+Azure          us-east              246.22             1080.41           5.0              3.0
+GCP            us-east              246.30             1075.89           6.0              6.0
+               asia-south           246.36             1065.02           7.0              8.0
+AWS            us-west              247.86             1067.02           8.0              7.0
+Azure          us-west              251.03             1030.22           9.0              9.0
+
+TOP 5 EXPENSIVE COMBINATIONS
+---------------------------------------------
+                           Total_Records  Total_Cost  Average_Cost  Minimum_Cost  Maximum_Cost
+cloud_provider region                                                                         
+GCP            asia-south            128      7.5008        0.0586        0.0174        0.1366
+AWS            asia-south            107      6.8880        0.0644        0.0174        0.1366
+               us-west               112      6.8564        0.0612        0.0174        0.1366
+GCP            us-east               118      6.7260        0.0570        0.0174        0.1366
+Azure          asia-south            112      6.5000        0.0580        0.0174        0.1366

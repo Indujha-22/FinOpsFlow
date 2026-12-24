@@ -1,0 +1,6 @@
+cloud_provider,region,Total_Records,Total_Cost,Average_Cost,Minimum_Cost,Maximum_Cost
+GCP,asia-south,128,7.5008,0.0586,0.0174,0.1366
+AWS,asia-south,107,6.888,0.0644,0.0174,0.1366
+AWS,us-west,112,6.8564,0.0612,0.0174,0.1366
+GCP,us-east,118,6.726,0.057,0.0174,0.1366
+Azure,asia-south,112,6.5,0.058,0.0174,0.1366

@@ -446,3 +446,47 @@ Tools Used
 ---------------
 Python, Pandas, Matplotlib and VS Code.
 
+============================================================
+
+Cloud Provider and Region Comparison
+----------------------------------------------------
+Objective
+--------------
+Compared AWS, Azure and GCP across different cloud regions using Python.
+
+Analysis Performed
+-----------------------------
+Provider-wise and region-wise cost comparison.
+Total, average, minimum and maximum cost analysis.
+CPU, memory and resource utilization comparison.
+Latency and throughput comparison.
+Provider-region cost ranking.
+Top 5 expensive provider-region combinations.
+Provider-region performance ranking.
+
+Visualizations Created
+-------------------------------
+Total cloud cost by provider and region.
+Average cloud cost by provider and region.
+Average CPU usage by provider and region.
+Average memory usage by provider and region.
+Average latency by provider and region.
+Average throughput by provider and region.
+
+Output Files
+------------------
+provider_region_total_cost.png
+provider_region_average_cost.png
+provider_region_cpu_usage.png
+provider_region_memory_usage.png
+provider_region_latency.png
+provider_region_throughput.png
+provider_region_analysis_summary.csv
+top_5_expensive_provider_regions.csv
+provider_region_performance_ranking.csv
+provider_region_analysis_report.txt
+
+Tools Used
+----------------
+Python, Pandas, Matplotlib and VS Code.
+
