@@ -1,0 +1,4 @@
+cloud_provider,Underutilized_Resource_Count,Underutilized_Total_Cost,Average_Underutilized_Cost
+AWS,11,0.552,0.0502
+Azure,21,0.9674,0.0461
+GCP,17,0.5384,0.0317

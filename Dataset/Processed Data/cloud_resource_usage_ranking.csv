@@ -1,0 +1,4 @@
+cloud_provider,Average_CPU_Usage,Average_Memory_Usage,CPU_Usage_Rank,Memory_Usage_Rank,Combined_Rank
+AWS,54.99,56.64,1.0,1.0,2.0
+GCP,53.58,53.83,2.0,2.0,4.0
+Azure,52.56,53.1,3.0,3.0,6.0

@@ -490,3 +490,56 @@ Tools Used
 ----------------
 Python, Pandas, Matplotlib and VS Code.
 
+=====================================================
+
+Cloud Resource Allocation Analysis
+----------------------------------------------
+Objective
+-------------
+Analyze allocated cloud resources and identify potentially underutilized resources across AWS, Azure, and GCP.
+
+Analysis Performed
+--------------------------
+Provider-wise vCPU and RAM allocation analysis.
+CPU and memory usage comparison.
+Identification of underutilized CPU resources.
+Identification of underutilized memory resources.
+Identification of resources underutilized in both CPU and memory.
+Potential cost optimization exposure analysis.
+Provider-wise resource usage ranking.
+Resource allocation comparison by provider, region, and VM type.
+
+Key Findings
+-----------------
+Total records analyzed: 1,000
+Total allocated vCPU: 1,000
+Total allocated RAM: 1,935 GB
+Underutilized CPU records: 243
+Underutilized memory records: 226
+Resources underutilized in both: 49
+Cost associated with underutilized resources: 2.0578
+Potential optimization exposure: 3.54%
+
+ Generated Outputs
+----------------------------
+cpu_allocation_by_provider.png
+ram_allocation_by_provider.png
+average_cpu_usage_allocation.png
+average_memory_usage_allocation.png
+underutilized_resources_by_provider.png
+underutilized_resource_cost_by_provider.png
+cloud_resource_allocation_summary.csv
+underutilized_resource_allocation.csv
+underutilized_cost_summary_by_provider.csv
+cloud_resource_usage_ranking.csv
+complete_resource_allocation_analysis.csv
+cloud_resource_allocation_report.txt
+
+Methodology
+------------------
+Resources with CPU usage below 30% and memory usage below 30% were classified as potentially underutilized.
+The 30% threshold is a project-defined screening criterion, not an industry standard.
+
+Limitation
+-------------
+The identified cost represents the cost associated with potentially underutilized resources. It does not represent guaranteed savings. The analysis uses a sample dataset rather than actual cloud billing records.

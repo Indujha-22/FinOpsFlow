@@ -1,0 +1,23 @@
+CLOUD RESOURCE ALLOCATION ANALYSIS
+=============================================
+
+Total Records: 1000
+Total Cloud Cost: 58.1386
+
+PROVIDER RESOURCE ALLOCATION
+-----------------------------------
+                Total_Records  Total_vCPU  Average_vCPU  Total_RAM_GB  Average_RAM_GB  Average_CPU_Usage  Average_Memory_Usage  Total_Cost
+cloud_provider                                                                                                                            
+AWS                       323         323           1.0        650.25            2.01              54.99                 56.64       19.87
+Azure                     326         326           1.0        614.75            1.89              52.56                 53.10       18.26
+GCP                       351         351           1.0        670.00            1.91              53.58                 53.83       20.01
+
+UNDERUTILIZED RESOURCE ANALYSIS
+-----------------------------------
+Underutilized Resources: 49
+Underutilized Resource Cost: 2.0578
+Potential Optimization Exposure: 3.54%
+
+DATASET LIMITATION
+-----------------------------------
+Underutilization is identified using a project-defined threshold of CPU usage below 30% and memory usage below 30%. This is a screening indicator, not a confirmed cost saving.
