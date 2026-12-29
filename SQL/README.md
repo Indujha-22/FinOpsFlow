@@ -140,3 +140,50 @@ Deliverables
 
 SQL analysis results
 
+=======================================================================================
+
+Day 14 – Advanced SQL Analysis
+------------------------------------------
+Objective
+-------------
+To perform advanced SQL analysis on cloud resources using subqueries, correlated subqueries and window functions.
+
+Tasks Completed
+----------------------
+Compared individual resource costs with overall average cost.
+Identified highest-cost resources across AWS, Azure and GCP.
+Analysed provider wise average CPU and memory usage.
+Identified resources with above-average cost and below-average utilization.
+Calculated cloud provider cost contribution percentages.
+Ranked top 5 expensive resources in each cloud provider.
+Calculated cumulative cloud costs.
+Compared individual resource costs with provider average costs.
+Analysed cost per vCPU and cost per GB of RAM.
+Created a consolidated cloud performance summary.
+
+SQL Concepts Learned
+-----------------------------
+Subqueries
+Correlated subqueries
+Nested subqueries
+Aggregate functions
+Window functions
+ROW_NUMBER()
+RANK()
+PARTITION BY
+Cumulative SUM()
+HAVING and ORDER BY
+
+Tools Used
+---------------
+MySQL
+MySQL Workbench
+SQL
+
+Learning Outcomes
+---------------------------
+Improved understanding of advanced SQL queries.
+Learned to compare cloud resource costs.
+Practised ranking and filtering cloud resources.
+Used SQL to identify potential cloud cost optimization opportunities.
+
