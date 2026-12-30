@@ -187,3 +187,46 @@ Learned to compare cloud resource costs.
 Practised ranking and filtering cloud resources.
 Used SQL to identify potential cloud cost optimization opportunities.
 
+================================================================
+
+Day 15 – SQL JOIN Operations
+--------------------------------------
+
+Objective
+------------
+To practice SQL JOIN operations and combine cloud resource data with reference information for comparative analysis.
+
+Tasks Completed
+------------------------
+Created a sample cloud provider reference table.
+Practiced INNER JOIN, LEFT JOIN and RIGHT JOIN.
+Combined cloud resource records with provider reference data.
+Performed provider-wise cost analysis using JOIN.
+Analyzed resource utilization and performance.
+Compared cloud costs across regions.
+Identified underutilized resources and their associated costs.
+Practiced ranking and aggregation with JOIN operations.
+Created and queried a provider cost summary view.
+
+SQL Concepts Learned
+-----------------------------
+INNER JOIN
+LEFT JOIN
+RIGHT JOIN
+GROUP BY
+Aggregate functions (SUM, AVG, COUNT)
+Subqueries and window functions
+CREATE VIEW
+ORDER BY
+
+Tools Used
+-----------------
+MySQL
+MySQL Workbench
+
+Key Learnings
+--------------------
+Learned how to combine records from multiple tables.
+Understood how JOIN operations support comparative analysis.
+Practiced combining resource, cost and performance information.
+Learned to create reusable SQL views for reporting.

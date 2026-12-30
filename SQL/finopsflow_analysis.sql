@@ -317,3 +317,288 @@ select
 from cloud_resources
 group by cloud_provider
 order by total_cost desc;
+
+-- day 15: sql join operations
+use finopsflow_db;
+
+show tables;
+
+select count(*) as total_records
+from cloud_resources;
+
+create table cloud_provider_details (
+    cloud_provider varchar(50),
+    provider_type varchar(50),
+    support_level varchar(50)
+);
+
+show tables;
+
+insert into cloud_provider_details
+(cloud_provider, provider_type, support_level)
+values
+('aws', 'public cloud', 'enterprise'),
+('azure', 'public cloud', 'standard'),
+('gcp', 'public cloud', 'standard');
+
+select *
+from cloud_provider_details;
+
+select
+    c.cloud_provider,
+    c.region,
+    c.vm_type,
+    c.cost,
+    p.provider_type,
+    p.support_level
+from cloud_resources c
+inner join cloud_provider_details p
+on c.cloud_provider = p.cloud_provider
+limit 20;
+
+select
+    c.cloud_provider,
+    c.region,
+    c.vm_type,
+    c.cost,
+    p.provider_type,
+    p.support_level
+from cloud_resources c
+left join cloud_provider_details p
+on c.cloud_provider = p.cloud_provider
+limit 20;
+
+select
+    p.cloud_provider,
+    p.provider_type,
+    p.support_level,
+    c.region,
+    c.vm_type,
+    c.cost
+from cloud_provider_details p
+right join cloud_resources c
+on p.cloud_provider = c.cloud_provider
+limit 20;
+
+select
+    p.cloud_provider,
+    p.provider_type,
+    p.support_level,
+    count(c.cloud_provider) as total_resources,
+    round(sum(c.cost), 4) as total_cost,
+    round(avg(c.cost), 4) as average_cost
+from cloud_provider_details p
+inner join cloud_resources c
+on p.cloud_provider = c.cloud_provider
+group by
+    p.cloud_provider,
+    p.provider_type,
+    p.support_level
+order by total_cost desc;
+
+select
+    p.provider_type,
+    count(c.cloud_provider) as total_resources,
+    round(sum(c.cost), 4) as total_cost,
+    round(avg(c.utilization), 2) as average_utilization
+from cloud_provider_details p
+inner join cloud_resources c
+on p.cloud_provider = c.cloud_provider
+group by p.provider_type;
+
+select
+    c.cloud_provider,
+    c.region,
+    c.vm_type,
+    c.cost
+from cloud_resources c
+left join cloud_provider_details p
+on c.cloud_provider = p.cloud_provider
+where p.cloud_provider is null;
+
+select
+    p.cloud_provider,
+    p.support_level,
+    count(c.cloud_provider) as total_resources,
+    round(avg(c.cpu_usage), 2) as average_cpu,
+    round(avg(c.memory_usage), 2) as average_memory,
+    round(avg(c.latency_ms), 2) as average_latency,
+    round(avg(c.throughput), 2) as average_throughput
+from cloud_provider_details p
+inner join cloud_resources c
+on p.cloud_provider = c.cloud_provider
+group by
+    p.cloud_provider,
+    p.support_level
+order by average_cpu desc;
+
+select
+    p.cloud_provider,
+    p.provider_type,
+    c.region,
+    count(*) as total_resources,
+    round(sum(c.cost), 4) as total_cost,
+    round(avg(c.cost), 4) as average_cost
+from cloud_provider_details p
+inner join cloud_resources c
+on p.cloud_provider = c.cloud_provider
+group by
+    p.cloud_provider,
+    p.provider_type,
+    c.region
+order by total_cost desc;
+
+select
+    cloud_provider,
+    region,
+    total_cost
+from (
+    select
+        c.cloud_provider,
+        c.region,
+        round(sum(c.cost), 4) as total_cost,
+        rank() over (
+            partition by c.cloud_provider
+            order by sum(c.cost) desc
+        ) as region_rank
+    from cloud_resources c
+    group by c.cloud_provider, c.region
+) as ranked_regions
+where region_rank = 1
+order by total_cost desc;
+
+select
+    p.cloud_provider,
+    p.support_level,
+    count(*) as underutilized_resources,
+    round(sum(c.cost), 4) as underutilized_cost,
+    round(avg(c.utilization), 2) as average_utilization
+from cloud_provider_details p
+inner join cloud_resources c
+on p.cloud_provider = c.cloud_provider
+where c.cpu_usage < 30
+and c.memory_usage < 30
+group by
+    p.cloud_provider,
+    p.support_level
+order by underutilized_cost desc;
+
+select
+    p.cloud_provider,
+    p.provider_type,
+    count(c.cloud_provider) as total_resources,
+    round(avg(c.cost), 4) as average_cost,
+    round(sum(c.cost), 4) as total_cost
+from cloud_provider_details p
+left join cloud_resources c
+on p.cloud_provider = c.cloud_provider
+group by
+    p.cloud_provider,
+    p.provider_type
+having avg(c.cost) > (
+    select avg(cost)
+    from cloud_resources
+)
+order by average_cost desc;
+
+select
+    p.cloud_provider,
+    round(sum(c.cost), 4) as underutilized_cost,
+    round(
+        sum(c.cost) * 100 / (
+            select sum(cost)
+            from cloud_resources
+            where cpu_usage < 30
+            and memory_usage < 30
+        ), 2
+    ) as cost_percentage
+from cloud_provider_details p
+inner join cloud_resources c
+on p.cloud_provider = c.cloud_provider
+where c.cpu_usage < 30
+and c.memory_usage < 30
+group by p.cloud_provider
+order by cost_percentage desc;
+
+select
+    c.cloud_provider,
+    p.provider_type,
+    p.support_level,
+    c.region,
+    c.vm_type,
+    c.cost,
+    c.utilization
+from cloud_resources c
+inner join cloud_provider_details p
+on c.cloud_provider = p.cloud_provider
+order by c.cost desc
+limit 10;
+
+select
+    p.cloud_provider,
+    p.provider_type,
+    count(*) as total_resources,
+    sum(c.vcpu) as total_vcpu,
+    round(sum(c.ram_gb), 2) as total_ram,
+    round(avg(c.utilization), 2) as average_utilization
+from cloud_provider_details p
+inner join cloud_resources c
+on p.cloud_provider = c.cloud_provider
+group by
+    p.cloud_provider,
+    p.provider_type
+order by total_vcpu desc;
+
+select
+    p.cloud_provider,
+    p.provider_type,
+    count(*) as total_resources,
+    round(avg(c.throughput), 2) as average_throughput,
+    round(avg(c.latency_ms), 2) as average_latency
+from cloud_provider_details p
+inner join cloud_resources c
+on p.cloud_provider = c.cloud_provider
+group by
+    p.cloud_provider,
+    p.provider_type
+order by average_throughput desc;
+
+select
+    p.cloud_provider,
+    p.provider_type,
+    p.support_level,
+    count(c.cloud_provider) as total_resources,
+    round(sum(c.cost), 4) as total_cost,
+    round(avg(c.cost), 4) as average_cost,
+    round(avg(c.cpu_usage), 2) as average_cpu,
+    round(avg(c.memory_usage), 2) as average_memory,
+    round(avg(c.utilization), 2) as average_utilization,
+    round(avg(c.latency_ms), 2) as average_latency,
+    round(avg(c.throughput), 2) as average_throughput
+from cloud_provider_details p
+inner join cloud_resources c
+on p.cloud_provider = c.cloud_provider
+group by
+    p.cloud_provider,
+    p.provider_type,
+    p.support_level
+order by total_cost desc;
+
+create or replace view provider_cost_summary as
+select
+    p.cloud_provider,
+    p.provider_type,
+    count(c.cloud_provider) as total_resources,
+    round(sum(c.cost), 4) as total_cost,
+    round(avg(c.cost), 4) as average_cost,
+    round(avg(c.utilization), 2) as average_utilization
+from cloud_provider_details p
+inner join cloud_resources c
+on p.cloud_provider = c.cloud_provider
+group by
+    p.cloud_provider,
+    p.provider_type;
+    
+select *
+from provider_cost_summary
+order by total_cost desc;
