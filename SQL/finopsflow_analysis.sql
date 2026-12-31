@@ -289,3 +289,13 @@ FROM cloud_resources
 WHERE RAM_GB > 0
 ORDER BY cost_per_gb_ram DESC
 LIMIT 10;
+
+SELECT
+    cloud_provider,
+    COUNT(*) AS total_resources,
+    ROUND(SUM(cost), 4) AS total_cost,
+    ROUND(AVG(cpu_usage), 2) AS average_cpu,
+    ROUND(AVG(memory_usage), 2) AS average_memory,
+    ROUND(AVG(utilization), 2) AS average_utilization
+FROM cloud_resources
+GROUP BY cloud_provider;
