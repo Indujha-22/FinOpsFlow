@@ -68,19 +68,6 @@ print(
     ]
 )
 
-print("\n--- CPU USAGE VS CLOUD COST ---")
-
-cpu_cost_analysis = df.groupby("cloud_provider").agg(
-    Average_CPU=("cpu_usage", "mean"),
-    Average_Cost=("cost", "mean")
-).round(4)
-
-print(cpu_cost_analysis)
-
-correlation = df["cpu_usage"].corr(df["cost"])
-
-print("\nCPU and Cost Correlation:", round(correlation, 4))
-
 print("\n--- MEMORY USAGE VS CLOUD COST ---")
 
 memory_cost_correlation = df["memory_usage"].corr(df["cost"])
@@ -90,18 +77,6 @@ print(
     round(memory_cost_correlation, 4)
 )
 
-print("\n--- CLOUD PROVIDER COST RANKING ---")
-
-provider_ranking = (
-    df.groupby("cloud_provider")["cost"]
-    .sum()
-    .sort_values(ascending=False)
-)
-
-print(provider_ranking)
-
-print("\nHighest Cost Provider:", provider_ranking.index[0])
-print("Lowest Cost Provider:", provider_ranking.index[-1])
 
 import matplotlib.pyplot as plt
 
@@ -253,25 +228,6 @@ plt.savefig(
 
 plt.show()
 
-print("\n--- CLOUD COST VS CPU USAGE ---")
-
-plt.figure(figsize=(8, 5))
-
-plt.scatter(df["cpu_usage"], df["cost"], alpha=0.6)
-
-plt.title("Cloud Cost vs CPU Usage")
-plt.xlabel("CPU Usage (%)")
-plt.ylabel("Cloud Cost")
-
-plt.tight_layout()
-
-plt.savefig(
-    project_folder / "Dataset" / "Processed Data" / "cloud_cost_vs_cpu.png",
-    dpi=300,
-    bbox_inches="tight"
-)
-
-plt.show()
 
 print("\n--- EXPORTING PROVIDER ANALYSIS ---")
 

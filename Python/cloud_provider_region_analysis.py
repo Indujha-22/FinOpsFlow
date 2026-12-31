@@ -14,20 +14,6 @@ df = pd.read_csv(data_path)
 
 print("\n--- CLOUD PROVIDER & REGION ANALYSIS ---")
 
-print("Dataset Shape:", df.shape)
-
-print("\nFirst 5 Records:")
-print(df.head())
-
-print("\nCloud Providers:")
-print(df["cloud_provider"].unique())
-
-print("\nCloud Regions:")
-print(df["region"].unique())
-
-print("\nProvider and Region Distribution:")
-print(df.groupby(["cloud_provider", "region"]).size())
-
 # PROVIDER AND REGION COST ANALYSIS
 
 provider_region_cost = df.groupby(

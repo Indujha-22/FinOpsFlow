@@ -15,12 +15,6 @@ df = pd.read_csv(file_path)
 print("\n--- CLOUD COST OPTIMIZATION ANALYSIS ---")
 print("Dataset Shape:", df.shape)
 
-print("\nFirst 5 Records:")
-print(df.head())
-
-print("\nDataset Information:")
-print(df.info())
-
 # Identify underutilized cloud resources
 
 underutilized = df[
@@ -135,31 +129,6 @@ plt.show()
 
 print("\nUnderutilized cost chart saved successfully!")
 
-# Visualize underutilized resource count by provider
-
-ax = optimization_comparison[
-    "Underutilized_Count"
-].plot(
-    kind="bar",
-    figsize=(9, 5)
-)
-
-ax.set_title("Underutilized Resource Count by Cloud Provider")
-ax.set_xlabel("Cloud Provider")
-ax.set_ylabel("Number of Underutilized Resources")
-ax.set_xticklabels(["AWS", "Azure", "GCP"], rotation=0)
-
-plt.tight_layout()
-
-chart_path = (
-    project_folder / "Dataset" / "Processed Data"
-    / "underutilized_resource_count.png"
-)
-
-plt.savefig(chart_path)
-plt.show()
-
-print("\nUnderutilized resource count chart saved successfully!")
 
 # Export cloud optimization analysis
 

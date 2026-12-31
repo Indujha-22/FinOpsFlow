@@ -15,11 +15,6 @@ df = pd.read_csv(file_path)
 
 print("\n--- CLOUD REGION ANALYSIS ---")
 
-print("Dataset Shape:", df.shape)
-
-print("\nFirst 5 Records:")
-print(df.head())
-
 print("\nAvailable Cloud Regions:")
 print(df["region"].unique())
 
@@ -79,9 +74,6 @@ print("\n--- REGION COST RANKING ---")
 print(region_cost_ranking)
 
 # REGION-WISE TOTAL COST CHART
-
-import matplotlib.pyplot as plt
-from pathlib import Path
 
 output_folder = Path(__file__).resolve().parent.parent / "Dataset" / "Processed Data"
 

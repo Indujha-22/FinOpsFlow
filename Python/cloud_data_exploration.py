@@ -72,45 +72,6 @@ print("\n--- EXPORT COMPLETED ---")
 print("Cleaned dataset saved at:", output_file)
 
 
-# Cloud Provider Cost Analysis
-
-provider_analysis = df.groupby("cloud_provider").agg(
-    Total_Cost=("cost", "sum"),
-    Average_Cost=("cost", "mean"),
-    Average_CPU_Usage=("cpu_usage", "mean"),
-    Average_Memory_Usage=("memory_usage", "mean"),
-    Average_Utilization=("utilization", "mean")
-).round(4)
-
-print("\n--- CLOUD PROVIDER ANALYSIS ---")
-print(provider_analysis)
-
-# Save provider analysis
-summary_file = output_folder / "cloud_provider_analysis.csv"
-
-provider_analysis.to_csv(summary_file)
-
-print("\nProvider analysis saved at:", summary_file)
-
-
-# Resource Utilization Analysis
-
-resource_analysis = df.groupby("cloud_provider").agg(
-    Average_CPU=("cpu_usage", "mean"),
-    Average_Memory=("memory_usage", "mean"),
-    Average_Utilization=("utilization", "mean")
-).round(2)
-
-print("\n--- RESOURCE UTILIZATION ANALYSIS ---")
-print(resource_analysis)
-
-# Save resource analysis
-resource_file = output_folder / "resource_utilization_analysis.csv"
-
-resource_analysis.to_csv(resource_file)
-
-print("\nResource analysis saved at:", resource_file)
-
 # Numerical Data Validation
 
 print("\n--- NUMERICAL COLUMN SUMMARY ---")
@@ -126,46 +87,6 @@ for column in numeric_columns:
     negative_count = (df[column] < 0).sum()
     print(f"{column}: {negative_count} negative values")
 
-
-# Outlier Detection using IQR
-
-print("\n--- OUTLIER DETECTION ---")
-
-for column in numeric_columns:
-
-    Q1 = df[column].quantile(0.25)
-    Q3 = df[column].quantile(0.75)
-
-    IQR = Q3 - Q1
-
-    lower_limit = Q1 - 1.5 * IQR
-    upper_limit = Q3 + 1.5 * IQR
-
-    outliers = df[
-        (df[column] < lower_limit) |
-        (df[column] > upper_limit)
-    ]
-
-    print(f"\nColumn: {column}")
-    print("Lower Limit:", round(lower_limit, 2))
-    print("Upper Limit:", round(upper_limit, 2))
-    print("Outlier Count:", len(outliers))
-
-
-# Cloud Provider Consistency Check
-
-print("\n--- CLOUD PROVIDER VALIDATION ---")
-
-print("Unique Provider Names:")
-print(df["cloud_provider"].unique())
-
-print("\nProvider Record Counts:")
-print(df["cloud_provider"].value_counts())
-
-print("\nProvider Name Formatting Check:")
-for provider in df["cloud_provider"].unique():
-    print(repr(provider))
-    
     
 # Categorical Data Validation
 

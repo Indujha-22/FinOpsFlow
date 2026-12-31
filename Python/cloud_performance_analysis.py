@@ -15,14 +15,6 @@ df = pd.read_csv(file_path)
 
 print("\n--- CLOUD PERFORMANCE ANALYSIS ---")
 
-print("Dataset Shape:", df.shape)
-
-print("\nFirst 5 Records:")
-print(df.head())
-
-print("\nDataset Information:")
-df.info()
-
 # Average performance by cloud provider
 
 performance_comparison = df.groupby("cloud_provider").agg(

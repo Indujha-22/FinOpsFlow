@@ -17,17 +17,8 @@ df = pd.read_csv(data_path)
 
 print("\n--- CLOUD RESOURCE ALLOCATION ANALYSIS ---")
 
-print("Dataset Shape:", df.shape)
-
-print("\nFirst 5 Records:")
-print(df.head())
-
 print("\nAvailable Cloud Providers:")
 print(df["cloud_provider"].unique())
-
-print("\nResource Allocation Columns:")
-print(df[["vCPU", "RAM_GB", "cpu_usage", "memory_usage"]].head())
-
 
 # RESOURCE ALLOCATION BY CLOUD PROVIDER
 
@@ -53,36 +44,6 @@ provider_actual_usage = df.groupby("cloud_provider").agg(
 
 print("\n--- ACTUAL RESOURCE USAGE BY PROVIDER ---")
 print(provider_actual_usage)
-
-# CPU ALLOCATION EFFICIENCY
-
-df["CPU_Allocation_Efficiency"] = (
-    df["cpu_usage"] / 100
-)
-
-provider_cpu_efficiency = df.groupby("cloud_provider").agg(
-    Average_CPU_Efficiency=("CPU_Allocation_Efficiency", "mean")
-).round(4)
-
-provider_cpu_efficiency["Average_CPU_Efficiency"] *= 100
-
-print("\n--- CPU ALLOCATION EFFICIENCY ---")
-print(provider_cpu_efficiency)
-
-# MEMORY ALLOCATION EFFICIENCY
-
-df["Memory_Allocation_Efficiency"] = (
-    df["memory_usage"] / 100
-)
-
-provider_memory_efficiency = df.groupby("cloud_provider").agg(
-    Average_Memory_Efficiency=("Memory_Allocation_Efficiency", "mean")
-).round(4)
-
-provider_memory_efficiency["Average_Memory_Efficiency"] *= 100
-
-print("\n--- MEMORY ALLOCATION EFFICIENCY ---")
-print(provider_memory_efficiency)
 
 # IDENTIFY UNDERUTILIZED CPU RESOURCES
 

@@ -95,37 +95,6 @@ print(
     ]
 )
 
-# Visualize anomaly comparison by cloud provider
-
-ax = anomaly_comparison[
-    ["Z_Score_Anomalies", "IQR_Anomalies"]
-].plot(kind="bar", figsize=(9, 5))
-
-ax.set_title("Cost Anomaly Comparison by Cloud Provider")
-ax.set_xlabel("Cloud Provider")
-ax.set_ylabel("Number of Anomalies")
-ax.set_xticklabels(["AWS", "Azure", "GCP"], rotation=0)
-ax.set_ylim(0, 1)
-
-ax.text(
-    0.5, 0.5,
-    "No anomalies detected",
-    transform=ax.transAxes,
-    ha="center",
-    fontsize=14
-)
-
-plt.tight_layout()
-
-chart_path = (
-    project_folder / "Dataset" / "Processed Data"
-    / "cloud_cost_anomaly_comparison.png"
-)
-
-plt.savefig(chart_path)
-plt.show()
-
-print("\nAnomaly comparison chart saved successfully!")
 
 # Export anomaly records to CSV
 

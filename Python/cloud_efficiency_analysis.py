@@ -15,15 +15,6 @@ file_path = (
 df = pd.read_csv(file_path)
 
 # Display dataset information
-print("\n--- CLOUD RESOURCE EFFICIENCY ANALYSIS ---")
-
-print("\nDataset Shape:", df.shape)
-
-print("\nDataset Columns:")
-print(df.columns.tolist())
-
-print("\nFirst 5 Records:")
-print(df.head())
 
 print("\n--- COST PER vCPU ANALYSIS ---")
 
@@ -74,79 +65,7 @@ efficiency_analysis = df.groupby("cloud_provider").agg(
 ).round(4)
 
 print(efficiency_analysis)
-
-print("\n--- UNDERUTILIZED RESOURCE ANALYSIS ---")
-
-underutilized_resources = df[
-    (df["cpu_usage"] < 30) &
-    (df["memory_usage"] < 30)
-]
-
-print("Total Underutilized Records:", len(underutilized_resources))
-
-print("\nUnderutilized Resources by Provider:")
-
-print(
-    underutilized_resources["cloud_provider"].value_counts()
-)
-
-print("\nUnderutilized Resource Details:")
-
-print(
-    underutilized_resources[
-        ["cloud_provider", "region", "vm_type",
-         "cpu_usage", "memory_usage", "cost"]
-    ].head(10)
-)
-
-print("\n--- UNDERUTILIZED RESOURCE COST ANALYSIS ---")
-
-underutilized_cost = underutilized_resources["cost"].sum()
-
-print(
-    "Total Cost of Underutilized Records:",
-    round(underutilized_cost, 4)
-)
-
-print(
-    "Number of Underutilized Records:",
-    len(underutilized_resources)
-)
-
-if df["cost"].sum() > 0:
-    cost_percentage = (
-        underutilized_cost / df["cost"].sum()
-    ) * 100
-
-    print(
-        "Percentage of Total Cost:",
-        round(cost_percentage, 2),
-        "%"
-    )
     
-    print("\n--- HIGH-COST LOW-UTILIZATION RESOURCES ---")
-
-cost_threshold = df["cost"].quantile(0.75)
-
-high_cost_low_usage = df[
-    (df["cost"] >= cost_threshold) &
-    (df["cpu_usage"] < 30) &
-    (df["memory_usage"] < 30)
-]
-
-print("Cost Threshold:", round(cost_threshold, 4))
-
-print("Matching Records:", len(high_cost_low_usage))
-
-print("\nIdentified Resources:")
-
-print(
-    high_cost_low_usage[
-        ["cloud_provider", "region", "vm_type",
-         "cpu_usage", "memory_usage", "cost"]
-    ]
-)
-
 print("\n--- CLOUD PROVIDER EFFICIENCY RANKING ---")
 
 efficiency_ranking = (
